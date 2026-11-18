@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en" class="bg-white text-[#363d42]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="index.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
+    ></script>
+  </head>
+  <body x-data="adminPage" class="m-0 font-[Manrope,Arial,sans-serif] antialiased">
+    <template x-if="content">
+      <div>
+        <!-- Marketplace header and navigation -->
+        <header
+          class="w-full min-[1125px]:zoom-[clamp(1,calc(100vw/1125px),1.72)]"
+        >
+          <div class="bg-[#f4f4f4] min-[1125px]:h-[22.4px]">
+            <div
+              class="mx-auto flex h-full max-w-[1052px] items-center justify-end max-[1125px]:px-4"
+            >
+              <div
+                class="mr-[-6px] flex h-[18px] items-center gap-[10.5px] bg-white pl-[5px] pr-[19px] text-[8px] text-[#202326] max-[1125px]:mr-0 max-[1125px]:h-auto max-[1125px]:flex-wrap max-[1125px]:justify-end max-[1125px]:gap-x-4 max-[1125px]:gap-y-0 max-[1125px]:px-2 max-[1125px]:py-1.5 max-[1125px]:text-[12px]"
+              >
+                <template x-for="link in content.header.accountLinks" :key="link.href">
+                  <a :href="link.href" x-text="link.label" class="whitespace-nowrap hover:underline"></a>
+                </template>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-b border-[#e3e4e5] bg-white">
+            <div
+              class="relative mx-auto grid h-[69px] max-w-[1052px] grid-cols-[250px_minmax(0,1fr)_190px] items-center max-[1125px]:h-auto max-[1125px]:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] max-[1125px]:gap-4 max-[1125px]:px-4 max-[1125px]:py-3 max-md:grid-cols-[minmax(0,1fr)_auto] max-md:gap-2"
+            >
+              <a
+                :href="content.header.logo.href"
+                :aria-label="content.header.logo.label"
+                class="-ml-[1px] block w-[255px] max-w-none max-[1125px]:ml-0 max-[1125px]:w-full max-[1125px]:max-w-[255px] max-md:max-w-[210px]"
+              >
+                <img
+                  :src="content.header.logo.src"
+                  :alt="content.header.logo.alt"
+                  class="block h-auto w-full"
+                />
+              </a>
+
+              <form
+                class="absolute left-[calc(50%+12px)] top-[calc(50%+0.5px)] flex h-[23px] w-[364px] max-w-[calc(100%-24px)] -translate-x-1/2 -translate-y-1/2 items-center border border-[#d8dce0] bg-white max-[1125px]:static max-[1125px]:h-11 max-[1125px]:w-full max-[1125px]:max-w-none max-[1125px]:translate-none max-md:col-span-2 max-md:row-start-2"
+                role="search"
+                @submit.prevent
+              >
+                <label for="market-search" x-text="content.header.search.placeholder" class="sr-only"></label>
+                <input
+                  id="market-search"
+                  x-model="query"
+                  type="search"
+                  :placeholder="content.header.search.placeholder"
+                  class="h-full min-w-0 flex-1 border-0 bg-transparent px-[7px] text-[9px] text-[#30363b] outline-none placeholder:text-[#999] max-[1125px]:px-3 max-[1125px]:text-base"
+                />
+                <button
+                  type="submit"
+                  :aria-label="content.header.search.submitLabel"
+                  class="grid h-[21px] w-[24px] shrink-0 place-items-center border-l border-[#d8dce0] text-[#f2c300] hover:bg-[#fff8d9] max-[1125px]:h-full max-[1125px]:w-11 max-[1125px]:[&_svg]:size-4"
+                >
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    aria-hidden="true"
+                    class="h-[12px] w-[12px]"
+                  >
+                    <circle cx="6.8" cy="6.8" r="4.3" />
+                    <path d="m10 10 3.2 3.2" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </form>
+
+              <a
+                :href="content.header.platform.href"
+                x-text="content.header.platform.label"
+                class="absolute right-[1px] top-[calc(50%+0.5px)] -translate-y-1/2 w-[117px] whitespace-nowrap bg-[#dedede] px-[7px] py-[4.5px] text-center text-[8px] leading-[10px] text-[#272b2f] hover:bg-[#d2d2d2] max-[1125px]:static max-[1125px]:w-auto max-[1125px]:translate-none max-[1125px]:p-2 max-[1125px]:text-[12px] max-[1125px]:leading-4 max-md:col-start-2 max-md:row-start-1 max-md:w-[min(36vw,170px)] max-md:whitespace-normal"
+              ></a>
+            </div>
+          </div>
+
+          <nav :aria-label="content.header.navigationLabel" class="bg-[#3c444b] text-white">
+            <div
+              class="mx-auto flex h-[38px] max-w-[1052px] items-stretch max-[1125px]:h-auto max-[1125px]:min-h-11 max-[1125px]:px-4 max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:px-0"
+            >
+              <div
+                class="relative w-[250px] shrink-0 max-[1125px]:w-[190px] max-md:w-full"
+              >
+                <button
+                  type="button"
+                  @click="categoriesOpen = !categoriesOpen"
+                  :aria-expanded="categoriesOpen"
+                  class="flex h-full w-full items-center justify-between bg-[#ffd334] px-[17px] text-[9px] text-[#22282c] hover:bg-[#ffca18] max-[1125px]:min-h-11 max-[1125px]:text-[13px]"
+                >
+                  <span class="flex items-center gap-[5px]">
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                      class="h-[10px] w-[10px]"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 4h10M3 8h10M3 12h10" />
+                    </svg>
+                    <span x-text="content.header.categories.label"></span>
+                  </span>
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="h-[10px] w-[10px] transition-transform"
+                    :class="categoriesOpen ? 'rotate-180' : ''"
+                    aria-hidden="true"
+                  >
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </button>
+                <div
+                  x-cloak
+                  x-show="categoriesOpen"
+                  @click.outside="categoriesOpen = false"
+                  class="absolute top-full left-0 z-20 min-w-full border border-[#e0e0e0] bg-white py-1 text-[11px] text-[#343a40] shadow-lg"
+                >
+                  <template x-for="link in content.header.categories.links" :key="link.href">
+                    <a :href="link.href" x-text="link.label" class="block px-4 py-2 hover:bg-[#fff4bf]"></a>
+                  </template>
+                </div>
+              </div>
+
+              <div
+                class="flex min-w-0 flex-1 items-center gap-[14px] px-[23px] text-[9px] max-[1125px]:text-[13px] max-md:col-span-2 max-md:row-start-2 max-md:min-h-11 max-md:flex-wrap max-md:gap-x-5 max-md:gap-y-0 max-md:px-4 max-md:py-1 max-md:[&_a]:py-2"
+              >
+                <template x-for="link in content.header.links" :key="link.href">
+                  <a :href="link.href" x-text="link.label" class="whitespace-nowrap text-[#f4f4f4] hover:text-[#ffd334]"></a>
+                </template>
+              </div>
+
+              <a
+                :href="content.header.cart.href"
+                :aria-label="cartLabel"
+                class="flex w-[38px] shrink-0 items-center justify-end gap-[3px] pr-[3px] text-[#ffd334] hover:text-white max-[1125px]:w-14 max-[1125px]:justify-center max-[1125px]:pr-0 max-[1125px]:[&_svg]:size-4 max-[1125px]:[&_span]:size-4 max-[1125px]:[&_span]:text-[10px] max-md:col-start-2 max-md:row-start-1"
+              >
+                <svg
+                  class="h-[10px] w-[10px]"
+                  width="18"
+                  height="17"
+                  viewBox="0 0 18 17"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M0 0.75C0 0.34375 0.3125 0 0.75 0H2.15625C2.84375 0 3.46875 0.40625 3.75 1H16.5938C17.4062 1 18 1.78125 17.7812 2.59375L16.5 7.34375C16.25 8.34375 15.3438 9 14.3438 9H5.3125L5.5 9.90625C5.5625 10.25 5.875 10.5 6.21875 10.5H15.25C15.6562 10.5 16 10.8438 16 11.25C16 11.6875 15.6562 12 15.25 12H6.21875C5.15625 12 4.21875 11.25 4.03125 10.1875L2.40625 1.71875C2.375 1.59375 2.28125 1.5 2.15625 1.5H0.75C0.3125 1.5 0 1.1875 0 0.75ZM4 14.5C4 13.9688 4.28125 13.5 4.75 13.2188C5.1875 12.9375 5.78125 12.9375 6.25 13.2188C6.6875 13.5 7 13.9688 7 14.5C7 15.0625 6.6875 15.5312 6.25 15.8125C5.78125 16.0938 5.1875 16.0938 4.75 15.8125C4.28125 15.5312 4 15.0625 4 14.5ZM14.5 13C15.0312 13 15.5 13.3125 15.7812 13.75C16.0625 14.2188 16.0625 14.8125 15.7812 15.25C15.5 15.7188 15.0312 16 14.5 16C13.9375 16 13.4688 15.7188 13.1875 15.25C12.9062 14.8125 12.9062 14.2188 13.1875 13.75C13.4688 13.3125 13.9375 13 14.5 13Z"
+                    fill="#FFD333"
+                  />
+                </svg>
+                <span
+                  x-text="content.header.cart.count"
+                  class="grid h-[11px] w-[11px] place-items-center rounded-full border border-current text-[7px] leading-none text-white"
+                ></span>
+              </a>
+            </div>
+          </nav>
+        </header>
+
+        <!-- Admin project battle hero -->
+        <main
+          class="flex min-h-[591px] items-center justify-center bg-white px-6 py-16 text-center max-[1125px]:min-h-[clamp(260px,calc(44vw_+_96px),591px)] max-md:px-4 max-md:py-12"
+        >
+          <section
+            aria-labelledby="project-battle-title"
+            class="w-full -translate-y-[1px]"
+          >
+            <p
+              x-text="content.hero.eyebrow"
+              class="m-0 text-[20px] leading-[28px] font-bold text-[#3c444b] max-[768px]:text-[15px] max-[768px]:leading-6"
+            ></p>
+            <h1
+              id="project-battle-title"
+              class="m-0 mt-[13px] text-[clamp(2.5rem,4.7vw,5.75rem)] leading-[1.05] font-extrabold tracking-[-0.02em] text-[#3c444b] min-[769px]:scale-x-[0.967] max-[768px]:mt-3 max-[1125px]:text-[clamp(1.5rem,4.7vw,3.3rem)] max-[640px]:text-[clamp(1.5rem,7vw,1.9rem)] wrap-anywhere"
+            >
+              <span x-text="content.hero.title"></span>
+              <span x-text="content.hero.highlight" class="text-[#ffd334]"></span>
+            </h1>
+            <p
+              x-text="content.hero.description"
+              class="mx-auto mb-0 mt-[18px] max-w-[1100px] text-[20px] leading-[28px] font-medium text-[#3c444b] max-[768px]:mt-3 max-[768px]:text-[16px] max-[768px]:leading-6"
+            ></p>
+          </section>
+        </main>
+
+        <!-- Breadcrumb navigation -->
+        <div
+          class="flex h-[103px] items-center bg-[#f5f5f5] px-6 max-[641px]:h-[88px] max-[641px]:px-4"
+        >
+          <nav
+            :aria-label="content.breadcrumb.label"
+            class="mx-auto flex h-[48px] w-full max-w-[1612px] items-center bg-white px-4 text-[16px] leading-6 max-[641px]:text-[14px]"
+          >
+            <ol class="m-0 flex list-none items-center gap-[6px] p-0">
+              <template x-for="(item, index) in content.breadcrumb.items" :key="item.href">
+                <li class="flex items-center gap-[11px]">
+                  <span x-show="index > 0" x-text="content.breadcrumb.separator" aria-hidden="true" class="text-[#68727c]"></span>
+                  <a
+                    :href="item.href"
+                    :aria-current="index === content.breadcrumb.items.length - 1 ? 'page' : null"
+                    x-text="item.label"
+                    :class="index === content.breadcrumb.items.length - 1 ? 'text-[#68727c]' : 'text-[#3c444b] hover:underline'"
+                    class="whitespace-nowrap no-underline"
+                  ></a>
+                </li>
+              </template>
+            </ol>
+          </nav>
+        </div>
+
+        <!-- Battle configuration form. Form spacing grows from 1151px to 1500px. -->
+        <div
+          class="[--config-growth:clamp(0px,calc(100vw_-_1151px),349px)] min-h-[865px] bg-[#f5f5f5] px-4 pt-[81px] pb-16 min-[1151px]:pt-[clamp(81px,calc(16.05vw_-_103.74px),137px)] min-[1151px]:pb-[clamp(64px,calc(40.11vw_-_397.74px),204px)] max-md:min-h-0 max-md:py-12"
+        >
+          <div class="mx-auto w-full max-w-[clamp(480px,calc(90.55vw_-_562.2px),796px)]">
+            <div class="text-center text-[#3D464D]">
+              <h2
+                x-text="content.configuration.title"
+                class="m-0 text-[36px] leading-[43px] font-black uppercase scale-x-[0.954] min-[1151px]:text-[clamp(36px,calc(6.88vw_-_43.19px),60px)] min-[1151px]:leading-[1.2] min-[1500px]:scale-x-[0.95] max-[480px]:text-[clamp(23px,7.5vw,30px)] max-[480px]:leading-tight wrap-anywhere"
+              ></h2>
+              <p
+                x-text="content.configuration.description"
+                class="m-0 mt-1 scale-x-[0.95] text-[12px] leading-[18px] font-[550] min-[1151px]:mt-[min(10px,calc(4px_+_var(--config-growth)*0.017192))] min-[1500px]:scale-x-[0.93] min-[1151px]:text-[min(20px,calc(14px_+_var(--config-growth)*0.017192))] min-[1151px]:leading-[min(30px,calc(20px_+_var(--config-growth)*0.028654))] max-md:text-[14px] max-md:leading-5"
+              ></p>
+            </div>
+
+            <form
+              @submit.prevent="submitted = true"
+              class="mt-[36px] bg-white px-[10px] pt-[13px] pb-[15px] font-[Roboto,Arial,sans-serif] text-[#3c444b] min-[1151px]:mt-[clamp(36px,calc(6.5903vw_-_39.8539px),59px)] min-[1500px]:px-[16px] min-[1151px]:pt-[min(24px,calc(13px_+_var(--config-growth)*0.031519))] min-[1151px]:pb-[min(25px,calc(15px_+_var(--config-growth)*0.028654))] max-[1500px]:px-4 max-md:mt-6 max-md:py-4"
+            >
+              <div class="flex flex-col gap-[10px] min-[1151px]:gap-[min(18px,calc(10px_+_var(--config-growth)*0.022923))]">
+                <template x-for="field in content.configuration.fields" :key="field.name">
+                  <label class="block">
+                    <span
+                      x-text="field.label"
+                      class="mb-[5px] block text-[14px] leading-5 font-semibold min-[1151px]:mb-[min(11px,calc(5px_+_var(--config-growth)*0.017192))] min-[1151px]:text-[min(18px,calc(14px_+_var(--config-growth)*0.011462))] min-[1151px]:leading-[min(24px,calc(20px_+_var(--config-growth)*0.011462))]"
+                    ></span>
+                    <input
+                      type="text"
+                      :name="field.name"
+                      :placeholder="field.placeholder"
+                      x-model="fieldValues[field.name]"
+                      class="h-11 w-full border border-[#9da3a8] bg-white px-[14px] text-base leading-none text-[#3c444b] outline-none placeholder:text-[#a0a5a9] focus:border-[#6f777d] min-[1151px]:h-[43px] min-[1151px]:px-[min(24px,calc(14px_+_var(--config-growth)*0.028654))]"
+                    />
+                  </label>
+                </template>
+              </div>
+
+              <div class="mt-[10px] min-[1151px]:mt-[min(18px,calc(11px_+_var(--config-growth)*0.020058))]">
+                <span
+                  x-text="content.configuration.uploads.background.label"
+                  class="mb-[9px] block text-[14px] leading-5 font-semibold min-[1151px]:mb-[min(21px,calc(10px_+_var(--config-growth)*0.031519))] min-[1151px]:text-[min(18px,calc(14px_+_var(--config-growth)*0.011462))] min-[1151px]:leading-[min(24px,calc(20px_+_var(--config-growth)*0.011462))]"
+                ></span>
+                <label
+                  class="relative flex h-[92px] cursor-pointer flex-col items-center justify-center gap-[10px] border border-[#9da3a8] bg-white text-[#3c444b] hover:bg-[#fcfcfc] min-[1151px]:h-[clamp(92px,calc(16.9054vw_-_102.5817px),151px)] min-[1151px]:gap-[min(16px,calc(10px_+_var(--config-growth)*0.017192))] focus-within:outline focus-within:outline-offset-2"
+                >
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    :aria-label="content.configuration.uploads.background.inputLabel"
+                    @change="backgroundFile = $event.target.files[0]?.name || ''"
+                  />
+                  <svg
+                    width="57"
+                    height="54"
+                    viewBox="0 0 57 54"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-[32.5px] w-[34.25px] min-[1151px]:h-[min(54px,calc(32.5px_+_var(--config-growth)*0.061605))] min-[1151px]:w-[min(57px,calc(34.25px_+_var(--config-growth)*0.065187))]"
+                  >
+                    <path
+                      d="M15.6964 4.78088C19.257 1.71048 23.7984 0.0147435 28.5 0C38.0831 0 46.0382 7.125 46.9039 16.3127C52.5754 17.1143 57 21.8631 57 27.6913C57 34.0896 51.6634 39.1875 45.1974 39.1875H35.625C35.1526 39.1875 34.6995 38.9998 34.3655 38.6658C34.0314 38.3317 33.8438 37.8787 33.8438 37.4062C33.8438 36.9338 34.0314 36.4808 34.3655 36.1467C34.6995 35.8127 35.1526 35.625 35.625 35.625H45.201C49.8002 35.625 53.4375 32.0197 53.4375 27.6913C53.4375 23.3593 49.8037 19.7541 45.1974 19.7541H43.4162V17.9728C43.4198 10.0641 36.7935 3.5625 28.5 3.5625C24.6521 3.57787 20.9362 4.96767 18.0227 7.48125C15.3259 9.804 13.9151 12.6041 13.9151 14.8022V16.3982L12.3298 16.5728C7.353 17.1178 3.5625 21.204 3.5625 26.0704C3.5625 31.2966 7.94437 35.625 13.4698 35.625H21.375C21.8474 35.625 22.3005 35.8127 22.6345 36.1467C22.9686 36.4808 23.1562 36.9338 23.1562 37.4062C23.1562 37.8787 22.9686 38.3317 22.6345 38.6658C22.3005 38.9998 21.8474 39.1875 21.375 39.1875H13.4698C6.08475 39.1875 0 33.3664 0 26.0704C0 19.7897 4.51012 14.5884 10.4809 13.2703C10.9903 10.1959 12.9675 7.13212 15.6964 4.78088Z"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      fill="#9EA3A6"
+                    />
+                    <path
+                      d="M27.2392 14.7701C27.4046 14.6043 27.6012 14.4726 27.8176 14.3828C28.034 14.293 28.266 14.2468 28.5003 14.2468C28.7346 14.2468 28.9666 14.293 29.183 14.3828C29.3994 14.4726 29.596 14.6043 29.7614 14.7701L40.4489 25.4576C40.7834 25.7921 40.9713 26.2457 40.9713 26.7188C40.9713 27.1918 40.7834 27.6454 40.4489 27.9799C40.1145 28.3144 39.6608 28.5023 39.1878 28.5023C38.7148 28.5023 38.2611 28.3144 37.9267 27.9799L30.2815 20.3312V51.6563C30.2815 52.1287 30.0939 52.5817 29.7598 52.9158C29.4258 53.2498 28.9727 53.4375 28.5003 53.4375C28.0279 53.4375 27.5748 53.2498 27.2408 52.9158C26.9067 52.5817 26.719 52.1287 26.719 51.6563V20.3312L19.0739 27.9799C18.7395 28.3144 18.2858 28.5023 17.8128 28.5023C17.3398 28.5023 16.8861 28.3144 16.5517 27.9799C16.2172 27.6454 16.0293 27.1918 16.0293 26.7188C16.0293 26.2457 16.2172 25.7921 16.5517 25.4576L27.2392 14.7701Z"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      fill="#9EA3A6"
+                    />
+                  </svg>
+
+                  <span
+                    x-text="backgroundFile || content.configuration.uploads.prompt"
+                    class="w-full truncate px-3 text-center scale-x-[0.92] text-[14px] leading-5 min-[1500px]:scale-x-100 min-[1151px]:text-[min(18px,calc(14px_+_var(--config-growth)*0.011462))] min-[1151px]:leading-[min(24px,calc(20px_+_var(--config-growth)*0.011462))]"
+                  ></span>
+                </label>
+              </div>
+
+              <label
+                class="mt-[12px] flex h-11 cursor-pointer items-center gap-[8px] border border-[#aeb3b7] px-[9px] text-[14px] leading-5 text-[#a3a8ac] min-[1151px]:mt-[min(20px,calc(12px_+_var(--config-growth)*0.022923))] min-[1151px]:h-[min(46px,calc(44px_+_var(--config-growth)*0.005731))] min-[1151px]:gap-[min(13px,calc(8px_+_var(--config-growth)*0.014327))] min-[1151px]:px-[min(15px,calc(9px_+_var(--config-growth)*0.017192))] min-[1151px]:text-[min(16px,calc(14px_+_var(--config-growth)*0.005731))] min-[1151px]:leading-[min(24px,calc(20px_+_var(--config-growth)*0.011462))]"
+              >
+                <span
+                  class="relative h-[12px] w-[12px] shrink-0 min-[1151px]:h-[min(20px,calc(12px_+_var(--config-growth)*0.022923))] min-[1151px]:w-[min(20px,calc(12px_+_var(--config-growth)*0.022923))]"
+                >
+                  <input
+                    x-model="multiMatching"
+                    type="checkbox"
+                    class="h-full w-full appearance-none rounded-[3px] border border-[#c2c6c9] bg-white"
+                  />
+                  <svg
+                    x-show="multiMatching"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="#aeb4b8"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 h-full w-full"
+                  >
+                    <path d="m2.5 6 2.1 2.1 4.8-4.7" />
+                  </svg>
+                </span>
+                <span x-text="content.configuration.multiMatching.label"></span>
+              </label>
+
+              <div class="mt-[11px] min-[1151px]:mt-[min(18px,calc(11px_+_var(--config-growth)*0.020058))]">
+                <span
+                  x-text="content.configuration.uploads.main.label"
+                  class="mb-[10px] block text-[14px] leading-5 font-semibold min-[1151px]:mb-[min(21px,calc(10px_+_var(--config-growth)*0.031519))] min-[1151px]:text-[min(18px,calc(14px_+_var(--config-growth)*0.011462))] min-[1151px]:leading-[min(24px,calc(20px_+_var(--config-growth)*0.011462))]"
+                ></span>
+                <label
+                  class="relative flex h-[92px] cursor-pointer flex-col items-center justify-center gap-[10px] border border-[#9da3a8] bg-white text-[#3c444b] hover:bg-[#fcfcfc] min-[1151px]:h-[clamp(92px,calc(16.9054vw_-_102.5817px),151px)] min-[1151px]:gap-[min(16px,calc(10px_+_var(--config-growth)*0.017192))] focus-within:outline focus-within:outline-offset-2"
+                >
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    :aria-label="content.configuration.uploads.main.inputLabel"
+                    @change="mainFile = $event.target.files[0]?.name || ''"
+                  />
+                  <svg
+                    width="57"
+                    height="54"
+                    viewBox="0 0 57 54"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-[32.5px] w-[34.25px] min-[1151px]:h-[min(54px,calc(32.5px_+_var(--config-growth)*0.061605))] min-[1151px]:w-[min(57px,calc(34.25px_+_var(--config-growth)*0.065187))]"
+                  >
+                    <path
+                      d="M15.6964 4.78088C19.257 1.71048 23.7984 0.0147435 28.5 0C38.0831 0 46.0382 7.125 46.9039 16.3127C52.5754 17.1143 57 21.8631 57 27.6913C57 34.0896 51.6634 39.1875 45.1974 39.1875H35.625C35.1526 39.1875 34.6995 38.9998 34.3655 38.6658C34.0314 38.3317 33.8438 37.8787 33.8438 37.4062C33.8438 36.9338 34.0314 36.4808 34.3655 36.1467C34.6995 35.8127 35.1526 35.625 35.625 35.625H45.201C49.8002 35.625 53.4375 32.0197 53.4375 27.6913C53.4375 23.3593 49.8037 19.7541 45.1974 19.7541H43.4162V17.9728C43.4198 10.0641 36.7935 3.5625 28.5 3.5625C24.6521 3.57787 20.9362 4.96767 18.0227 7.48125C15.3259 9.804 13.9151 12.6041 13.9151 14.8022V16.3982L12.3298 16.5728C7.353 17.1178 3.5625 21.204 3.5625 26.0704C3.5625 31.2966 7.94437 35.625 13.4698 35.625H21.375C21.8474 35.625 22.3005 35.8127 22.6345 36.1467C22.9686 36.4808 23.1562 36.9338 23.1562 37.4062C23.1562 37.8787 22.9686 38.3317 22.6345 38.6658C22.3005 38.9998 21.8474 39.1875 21.375 39.1875H13.4698C6.08475 39.1875 0 33.3664 0 26.0704C0 19.7897 4.51012 14.5884 10.4809 13.2703C10.9903 10.1959 12.9675 7.13212 15.6964 4.78088Z"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      fill="#9EA3A6"
+                    />
+                    <path
+                      d="M27.2392 14.7701C27.4046 14.6043 27.6012 14.4726 27.8176 14.3828C28.034 14.293 28.266 14.2468 28.5003 14.2468C28.7346 14.2468 28.9666 14.293 29.183 14.3828C29.3994 14.4726 29.596 14.6043 29.7614 14.7701L40.4489 25.4576C40.7834 25.7921 40.9713 26.2457 40.9713 26.7188C40.9713 27.1918 40.7834 27.6454 40.4489 27.9799C40.1145 28.3144 39.6608 28.5023 39.1878 28.5023C38.7148 28.5023 38.2611 28.3144 37.9267 27.9799L30.2815 20.3312V51.6563C30.2815 52.1287 30.0939 52.5817 29.7598 52.9158C29.4258 53.2498 28.9727 53.4375 28.5003 53.4375C28.0279 53.4375 27.5748 53.2498 27.2408 52.9158C26.9067 52.5817 26.719 52.1287 26.719 51.6563V20.3312L19.0739 27.9799C18.7395 28.3144 18.2858 28.5023 17.8128 28.5023C17.3398 28.5023 16.8861 28.3144 16.5517 27.9799C16.2172 27.6454 16.0293 27.1918 16.0293 26.7188C16.0293 26.2457 16.2172 25.7921 16.5517 25.4576L27.2392 14.7701Z"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      fill="#9EA3A6"
+                    />
+                  </svg>
+
+                  <span
+                    x-text="mainFile || content.configuration.uploads.prompt"
+                    class="w-full truncate px-3 text-center scale-x-[0.92] text-[14px] leading-5 min-[1500px]:scale-x-100 min-[1151px]:text-[min(18px,calc(14px_+_var(--config-growth)*0.011462))] min-[1151px]:leading-[min(24px,calc(20px_+_var(--config-growth)*0.011462))]"
+                  ></span>
+                </label>
+              </div>
+
+              <fieldset class="m-0 mt-[7px] min-w-0 border-0 p-0 min-[1151px]:mt-[min(12px,calc(7px_+_var(--config-growth)*0.014327))]">
+                <legend
+                  x-text="content.configuration.projects.label"
+                  class="p-0 text-[14px] leading-5 font-semibold min-[1151px]:text-[min(18px,calc(14px_+_var(--config-growth)*0.011462))] min-[1151px]:leading-[min(30px,calc(20px_+_var(--config-growth)*0.028654))]"
+                ></legend>
+                <div
+                  class="mt-[5px] flex flex-wrap items-center gap-x-8 max-[480px]:gap-x-6 min-[1151px]:mt-[min(8px,calc(5px_+_var(--config-growth)*0.008596))] min-[1151px]:gap-x-[min(95px,calc(32px_+_var(--config-growth)*0.180516))]"
+                >
+                  <template x-for="project in content.configuration.projects.options" :key="project.value">
+                    <label
+                      class="flex cursor-pointer items-center gap-[7px] min-h-10 text-[14px] leading-5 text-[#a3a8ac] min-[1151px]:gap-[min(12px,calc(7px_+_var(--config-growth)*0.014327))] min-[1151px]:text-[min(16px,calc(14px_+_var(--config-growth)*0.005731))] min-[1151px]:leading-[min(30px,calc(20px_+_var(--config-growth)*0.028654))] min-[1151px]:min-h-[max(30px,calc(40px_-_var(--config-growth)*0.028654))]"
+                    >
+                      <span
+                        class="relative h-[12px] w-[12px] shrink-0 min-[1151px]:h-[min(20px,calc(12px_+_var(--config-growth)*0.022923))] min-[1151px]:w-[min(20px,calc(12px_+_var(--config-growth)*0.022923))]"
+                      >
+                        <input
+                          x-model="selectedProjects"
+                          type="checkbox"
+                          :value="project.value"
+                          class="h-full w-full appearance-none rounded-[3px] border border-[#c2c6c9] bg-white"
+                        />
+                        <svg
+                          x-show="selectedProjects.includes(project.value)"
+                          viewBox="0 0 12 12"
+                          fill="none"
+                          stroke="#aeb4b8"
+                          stroke-width="1"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                          class="pointer-events-none absolute inset-0 h-full w-full"
+                        >
+                          <path d="m2.5 6 2.1 2.1 4.8-4.7" />
+                        </svg>
+                      </span>
+                      <span x-text="project.label"></span>
+                    </label>
+                  </template>
+                </div>
+              </fieldset>
+
+              <button
+                type="submit"
+                class="mt-[9px] flex h-11 w-full items-center justify-center gap-[7px] bg-[#ffd334] text-base leading-4 font-medium text-[#343c43] hover:bg-[#ffca18] min-[1151px]:mt-[min(15px,calc(9px_+_var(--config-growth)*0.017192))] min-[1151px]:h-[min(51px,calc(44px_+_var(--config-growth)*0.020058))] min-[1151px]:gap-[min(12px,calc(7px_+_var(--config-growth)*0.014327))] min-[1151px]:text-[min(22px,calc(16px_+_var(--config-growth)*0.017192))] min-[1151px]:leading-[min(28px,calc(20px_+_var(--config-growth)*0.022923))]"
+              >
+                <span x-text="submitted ? content.configuration.submittedLabel : content.configuration.submitLabel"></span>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  class="h-[11px] w-[11px] min-[1151px]:h-[min(18px,calc(11px_+_var(--config-growth)*0.020058))] min-[1151px]:w-[min(18px,calc(11px_+_var(--config-growth)*0.020058))]"
+                >
+                  <path d="M4 12 12 4M5 4h7v7" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Site footer -->
+        <footer
+          class="min-h-[441px] bg-[#3c444b] text-[#f4f4f4]"
+        >
+          <div
+            class="mx-auto w-[calc(100%-48px)] max-w-[1800px] pt-12 pb-6 min-[641px]:w-[calc(100%-clamp(32px,6.27vw,120px))] min-[641px]:pt-[clamp(48px,calc(6.27vw_-_24px),96px)] min-[1500px]:pb-[22px] max-[641px]:w-[calc(100%-32px)] max-[641px]:pt-10"
+          >
+            <div
+              class="grid grid-cols-1 gap-8 min-[641px]:grid-cols-2 min-[1200px]:grid-cols-[33.87fr_22.62fr_22.5fr_minmax(250px,21.01fr)] min-[1200px]:gap-0"
+            >
+              <section aria-labelledby="footer-contact-title">
+                <h2
+                  id="footer-contact-title"
+                  x-text="content.footer.contact.title"
+                  class="m-0 text-[18px] leading-6 font-bold uppercase"
+                ></h2>
+                <ul class="m-0 mt-6 flex list-none flex-col gap-2 p-0 text-[16px] leading-6">
+                  <li class="flex items-center gap-4">
+                    <img
+                      :src="content.footer.contact.location.icon"
+                      alt=""
+                      class="h-[17px] w-[12px] shrink-0"
+                    />
+                    <span x-text="content.footer.contact.location.label"></span>
+                  </li>
+                  <li class="flex items-center gap-4">
+                    <img
+                      :src="content.footer.contact.email.icon"
+                      alt=""
+                      class="h-[12px] w-[16px] shrink-0"
+                    />
+                    <a :href="content.footer.contact.email.href" x-text="content.footer.contact.email.label" class="wrap-anywhere hover:text-[#ffd334]"></a>
+                  </li>
+                </ul>
+              </section>
+
+              <template x-for="group in content.footer.linkGroups" :key="group.id">
+                <nav :aria-labelledby="group.id">
+                  <h2 :id="group.id" x-text="group.title" class="m-0 text-[18px] leading-6 font-bold uppercase"></h2>
+                  <ul class="m-0 mt-6 flex list-none flex-col gap-2 p-0 text-[16px] leading-6">
+                    <template x-for="link in group.links" :key="link.href">
+                      <li>
+                        <a :href="link.href" class="flex items-center gap-2 hover:text-[#ffd334]">
+                          <svg viewBox="0 0 8 14" fill="none" class="h-[14px] w-[8px]" aria-hidden="true">
+                            <path d="m1 1 6 6-6 6" stroke="currentColor" stroke-width="2" />
+                          </svg>
+                          <span x-text="link.label"></span>
+                        </a>
+                      </li>
+                    </template>
+                  </ul>
+                </nav>
+              </template>
+
+              <section aria-labelledby="footer-newsletter-title">
+                <h2
+                  id="footer-newsletter-title"
+                  x-text="content.footer.newsletter.title"
+                  class="m-0 text-[18px] leading-6 font-bold uppercase"
+                ></h2>
+                <p x-text="content.footer.newsletter.description" class="m-0 mt-6 text-[16px] leading-6"></p>
+                <form
+                  @submit.prevent="subscribed = true"
+                  class="mt-4 flex h-[38px] w-full max-md:h-11 max-[300px]:h-auto max-[300px]:flex-col max-[300px]:[&>*:not(label)]:min-h-11"
+                >
+                  <label for="footer-email" x-text="content.footer.newsletter.placeholder" class="sr-only"></label>
+                  <input
+                    id="footer-email"
+                    x-model="email"
+                    type="email"
+                    :placeholder="content.footer.newsletter.placeholder"
+                    class="min-w-0 flex-1 bg-white px-3 text-[16px] text-[#3c444b] outline-none placeholder:text-[#999]"
+                  />
+                  <button
+                    type="submit"
+                    class="shrink-0 bg-[#ffd334] px-[13px] text-[16px] font-semibold text-[#3c444b] hover:bg-[#ffca18]"
+                    x-text="subscribed ? content.footer.newsletter.submittedLabel : content.footer.newsletter.submitLabel"
+                  ></button>
+                </form>
+
+                <h3 x-text="content.footer.social.title" class="m-0 mt-[22px] text-[16px] leading-6 font-semibold uppercase"></h3>
+                <div class="mt-[14px] flex flex-wrap gap-2">
+                  <template x-for="link in content.footer.social.links" :key="link.href">
+                    <a :href="link.href" :aria-label="link.label" class="grid h-10 w-10 place-items-center bg-[#ffd334] hover:bg-white">
+                      <img :src="link.icon" alt="" class="h-4 w-4" />
+                    </a>
+                  </template>
+                </div>
+              </section>
+            </div>
+
+            <div
+              class="mt-10 flex flex-col gap-4 border-t border-[#4a535a] pt-5 pb-2 text-[16px] leading-6 min-[641px]:flex-row min-[641px]:flex-wrap min-[641px]:items-center min-[641px]:justify-between min-[641px]:mt-[clamp(40px,calc(1.05vw_+_28px),48px)] min-[641px]:pt-[clamp(20px,calc(0.52vw_+_14px),24px)] min-[641px]:pb-0 min-[1200px]:mr-[1px]"
+            >
+              <p class="m-0">
+                <span x-text="content.footer.copyright.symbol"></span>
+                <span x-text="content.footer.copyright.credit" class="text-[#ffd334]"></span>
+                <span x-text="content.footer.copyright.notice"></span>
+              </p>
+              <img
+                :src="content.footer.paymentMethods.src"
+                :alt="content.footer.paymentMethods.alt"
+                class="h-auto w-[255px] max-w-full object-contain"
+              />
+            </div>
+          </div>
+        </footer>
+      </div>
+    </template>
+    <template x-if="loadError">
+      <p role="alert" x-text="loadError" class="mx-auto max-w-prose px-4 py-12"></p>
+    </template>
+  </body>
+</html>

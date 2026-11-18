@@ -1,0 +1,252 @@
+{
+  "pageTitle": "Opus Town Marketplace",
+  "header": {
+    "accountLinks": [
+      {
+        "label": "Opustown Login",
+        "href": "#opus-town-login"
+      },
+      {
+        "label": "Vendor Login",
+        "href": "#vendor-login"
+      },
+      {
+        "label": "My Account",
+        "href": "#my-account"
+      }
+    ],
+    "logo": {
+      "href": "#home",
+      "label": "Opus Town Marketplace home",
+      "src": "assets/Image%20(Opustown).png",
+      "alt": "Opus Town Joint Copyright Works Marketplace"
+    },
+    "search": {
+      "placeholder": "Search for products",
+      "submitLabel": "Search"
+    },
+    "platform": {
+      "label": "Go to Collaboration Platform.",
+      "href": "#collaboration-platform"
+    },
+    "navigationLabel": "Marketplace navigation",
+    "categories": {
+      "label": "Categories",
+      "links": [
+        {
+          "label": "All Categories",
+          "href": "#categories"
+        },
+        {
+          "label": "Joint Copyright Works",
+          "href": "#joint-works"
+        },
+        {
+          "label": "Marketplace",
+          "href": "#marketplace"
+        }
+      ]
+    },
+    "links": [
+      {
+        "label": "Preview",
+        "href": "#preview"
+      },
+      {
+        "label": "All",
+        "href": "#all"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      },
+      {
+        "label": "E-Market",
+        "href": "#e-market"
+      }
+    ],
+    "cart": {
+      "href": "#cart",
+      "label": "Shopping cart",
+      "count": 0,
+      "singularUnit": "item",
+      "pluralUnit": "items"
+    }
+  },
+  "hero": {
+    "eyebrow": "ADMIN PANEL / PROJECT BATTLE",
+    "title": "PROJECT",
+    "highlight": "BATTLE SETTINGS",
+    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's"
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "separator": "/",
+    "items": [
+      {
+        "label": "Home",
+        "href": "#home"
+      },
+      {
+        "label": "ADMIN PANEL",
+        "href": "#admin-panel"
+      }
+    ]
+  },
+  "configuration": {
+    "title": "Battle Configuration",
+    "description": "Manage how project battles appear on your platform.",
+    "fields": [
+      {
+        "name": "main_title",
+        "label": "Main Title",
+        "placeholder": "Enter your Main Title",
+        "defaultValue": ""
+      },
+      {
+        "name": "subtitle_1",
+        "label": "Subtitle 1",
+        "placeholder": "Enter your Subtitle 1",
+        "defaultValue": ""
+      },
+      {
+        "name": "subtitle_2",
+        "label": "Subtitle 2",
+        "placeholder": "Enter your Subtitle 2",
+        "defaultValue": ""
+      }
+    ],
+    "uploads": {
+      "prompt": "File Upload Here",
+      "background": {
+        "label": "Background Image",
+        "inputLabel": "Upload background image"
+      },
+      "main": {
+        "label": "Main Image",
+        "inputLabel": "Upload main image"
+      }
+    },
+    "multiMatching": {
+      "label": "Multi-Matching",
+      "defaultChecked": true
+    },
+    "projects": {
+      "label": "Settings of Battle Projects :",
+      "options": [
+        {
+          "label": "3",
+          "value": "3"
+        },
+        {
+          "label": "4",
+          "value": "4"
+        },
+        {
+          "label": "5",
+          "value": "5"
+        }
+      ],
+      "defaults": [
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "submitLabel": "Submit",
+    "submittedLabel": "Submitted"
+  },
+  "footer": {
+    "contact": {
+      "title": "Get in Touch",
+      "location": {
+        "label": "Hayward, CA.",
+        "icon": "assets/location.svg"
+      },
+      "email": {
+        "label": "info@opustown.com",
+        "href": "mailto:info@opustown.com",
+        "icon": "assets/email.svg"
+      }
+    },
+    "linkGroups": [
+      {
+        "id": "footer-shop-title",
+        "title": "Quick Shop",
+        "links": [
+          {
+            "label": "Home",
+            "href": "#home"
+          },
+          {
+            "label": "E-Market",
+            "href": "#e-market"
+          },
+          {
+            "label": "Shopping Cart",
+            "href": "#cart"
+          },
+          {
+            "label": "Contact Us",
+            "href": "#contact"
+          }
+        ]
+      },
+      {
+        "id": "footer-account-title",
+        "title": "My Account",
+        "links": [
+          {
+            "label": "Login",
+            "href": "#login"
+          },
+          {
+            "label": "Register",
+            "href": "#register"
+          }
+        ]
+      }
+    ],
+    "newsletter": {
+      "title": "Newsletter",
+      "description": "Discover. Buy. Create. Your next image awaits!",
+      "placeholder": "Your Email Address",
+      "submitLabel": "Sign Up",
+      "submittedLabel": "Signed Up"
+    },
+    "social": {
+      "title": "Follow Us",
+      "links": [
+        {
+          "label": "Twitter",
+          "href": "#twitter",
+          "icon": "assets/twitter.svg"
+        },
+        {
+          "label": "Facebook",
+          "href": "#facebook",
+          "icon": "assets/facebook.svg"
+        },
+        {
+          "label": "LinkedIn",
+          "href": "#linkedin",
+          "icon": "assets/linkedin.svg"
+        },
+        {
+          "label": "Instagram",
+          "href": "#instagram",
+          "icon": "assets/insta.svg"
+        }
+      ]
+    },
+    "copyright": {
+      "symbol": "©",
+      "credit": "Opustown 2025.",
+      "notice": "All Rights Reserved."
+    },
+    "paymentMethods": {
+      "src": "assets/Image%20(payment%20icons).svg",
+      "alt": "Accepted payment methods"
+    }
+  }
+}
