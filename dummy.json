@@ -1,5 +1,5 @@
 {
-  "pageTitle": "Opus Town Marketplace",
+  "pageTitle": "Battle Configuration",
   "header": {
     "accountLinks": [
       {
@@ -114,6 +114,13 @@
         "label": "Subtitle 2",
         "placeholder": "Enter your Subtitle 2",
         "defaultValue": ""
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "placeholder": "Enter your Description",
+        "defaultValue": "",
+        "multiline": true
       }
     ],
     "uploads": {
@@ -131,9 +138,20 @@
       "label": "Multi-Matching",
       "defaultChecked": true
     },
+    "orientations": {
+      "defaults": [],
+      "options": [
+        { "label": "Horizontal", "value": "horizontal" },
+        { "label": "Vertical", "value": "vertical" }
+      ]
+    },
     "projects": {
       "label": "Settings of Battle Projects :",
       "options": [
+        {
+          "label": "2",
+          "value": "2"
+        },
         {
           "label": "3",
           "value": "3"
@@ -148,6 +166,7 @@
         }
       ],
       "defaults": [
+        "2",
         "3",
         "4",
         "5"

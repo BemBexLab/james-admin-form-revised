@@ -2,16 +2,14 @@ document.addEventListener("alpine:init", () => {
   Alpine.data("adminPage", () => ({
     content: null,
     loadError: "",
-    categoriesOpen: false,
-    query: "",
     fieldValues: {},
     multiMatching: false,
+    orientations: [],
     selectedProjects: [],
     backgroundFile: "",
     mainFile: "",
+    rulesFile: "",
     submitted: false,
-    email: "",
-    subscribed: false,
 
     async init() {
       try {
@@ -27,6 +25,7 @@ document.addEventListener("alpine:init", () => {
           configuration.fields.map((field) => [field.name, field.defaultValue]),
         );
         this.multiMatching = configuration.multiMatching.defaultChecked;
+        this.orientations = [...configuration.orientations.defaults];
         this.selectedProjects = [...configuration.projects.defaults];
         document.title = content.pageTitle;
         this.content = content;
@@ -34,11 +33,6 @@ document.addEventListener("alpine:init", () => {
         console.error("Could not load admin page data.", error);
         this.loadError = "The page data could not be loaded.";
       }
-    },
-
-    get cartLabel() {
-      const { label, count, singularUnit, pluralUnit } = this.content.header.cart;
-      return `${label}, ${count} ${count === 1 ? singularUnit : pluralUnit}`;
     },
   }));
 });
